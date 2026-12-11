@@ -89,10 +89,16 @@ python eval/run_recall_matrix.py --only hybrid_rrf,dense_only --rounds 2   # 只
 
 ### 3.3 其他
 
-- **题集**：`eval/gold_set_v0.3.csv`，50 题中 **45 题**有评测结果（G005 / G012 / G016 / G019 / G044 五题未进入本轮评测）
+- **题集**：`eval/gold_set_v0.3.csv`，共 50 题；其中 5 题标了 `expect_refusal=true`（期望模型**拒答**的题），本轮只评测召回、不评拒答，故实际评测 **45 题**（G005 / G012 / G016 / G019 / G044 被排除）
+  - 想把拒答题也纳入：`python eval/run_recall_matrix.py --include-refusal`
 - **轮次**：每组合 2 轮取均值
 - **语料**：`agent_knowledge`（现代医学，22,084 条）
 - **文档级 ground truth 是自动派生的**（关键词 + 问题词面重叠），**未经人工核验**；关键词级召回率不受影响
+
+> **被追问"45 题还是 50 题"时的标准答法**：
+> 「金标集 50 题，其中 5 题是拒答题（期望模型回答『资料不足』），本轮只评测检索召回，所以跑的是 45 题。拒答正确率是另一套评测口径，不在这份报告里。」
+>
+> 这样答比含糊说「45 题」更可信 —— 因为它说明你知道差的那 5 题是哪 5 题、为什么被排除。
 
 ---
 
@@ -172,7 +178,7 @@ python eval/run_recall_matrix.py --only hybrid_rrf,dense_only --rounds 2   # 只
 - **语料**：[ChatMed 中文医疗问答数据集](https://huggingface.co/datasets/michaelwzhu/ChatMed_Consult_Dataset)，许可 **CC BY-NC 4.0**（非商业）。
   - `dialog.jsonl` 20,000 条（中医药 / 药品类）· `train.jsonl` 5,000 条 · `data.jsonl` 1,000 条
   - **17MB 语料不入本仓库**（NC 许可 + 体积），用 `scripts/prepare_corpus.py` 拉取
-- **金标集** `eval/gold_set_v0.3.csv`：50 题，**本仓库原创人工标注**（关键词级 ground truth），可自由使用
+- **金标集** `eval/gold_set_v0.3.csv`：50 题（评测用 45 题 + 5 题拒答集），**本仓库原创人工标注**（关键词级 ground truth），可自由使用
 - **代码**：MIT License
 
 ---
@@ -186,7 +192,7 @@ medical-rag-eval/
 ├── core/
 │   └── config.py              # 最小配置面（无密钥，全部走环境变量）
 ├── eval/
-│   ├── gold_set_v0.3.csv      # 50 题人工金标集
+│   ├── gold_set_v0.3.csv      # 50 题人工金标集（45 召回题 + 5 拒答题）
 │   ├── goldset_compat.py      # v0.2 / v0.3 字段兼容层
 │   ├── goldset_eval.py        # 单策略金标集评测 CLI
 │   ├── run_recall_matrix.py   # 策略矩阵评测 CLI（主入口）
