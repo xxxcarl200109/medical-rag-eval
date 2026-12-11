@@ -1,0 +1,18 @@
+# 召回策略评测台 —— 运行依赖
+#
+# 实测环境：Python 3.11 + pymilvus 3.0.4 + jieba 0.42.1
+#
+# 安装：
+#   pip install -r requirements.txt
+#
+# ⚠️ embedding 走智谱 API（建库时用），评测本身不调 LLM —— 但
+#    multi_query / step_back 这两个组合需要 LLM 做改写，
+#    见 README「四种通道」一节。
+
+pymilvus>=3.0.4,<4.0.0
+jieba>=0.42.1
+
+# 建库脚本用（可选，只有重建语料库才需要）
+numpy>=1.24
+httpx>=0.27
+python-dotenv>=1.0

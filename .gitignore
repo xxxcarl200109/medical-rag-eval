@@ -1,0 +1,33 @@
+# ── 密钥与本地配置 ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── 语料（17MB，NC 许可，不入库）────────────────────────────
+data/
+*.jsonl
+*.db
+*.db.lock
+milvus_agent.db*
+milvus_ancient.db*
+
+# ── 评测输出 ────────────────────────────────────────────────
+# results/ 里的三份是**已跑出的结果**，刻意入库（读者不用跑就能看到数字）。
+# 但新跑出来的中间产物不入库。
+eval/recall_results/*.tmp
+eval/recall_results/*.log
+
+# ── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ── 编辑器 / 系统 ───────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+*.swp
